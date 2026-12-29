@@ -1,0 +1,56 @@
+name: Update tasks page
+
+# Builds the page from this private repo's issues and publishes only the page
+# to the public repo below, which serves it with GitHub Pages.
+
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, labeled, unlabeled, milestoned, demilestoned, assigned, unassigned]
+  milestone:
+    types: [created, edited, opened, closed, deleted]
+  push:
+    branches: [main]
+    paths: [scripts/**, board.config.json, .github/workflows/board.yml]
+  schedule:
+    - cron: '30 0 * * *' # 06:00 IST, keeps "due today" and "late" current
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+env:
+  SITE_REPO: lovely-setoo/iso42001-tasks
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build tasks page
+        run: node scripts/build-site.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to the public site repo
+        env:
+          DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/site_key
+          chmod 600 ~/.ssh/site_key
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          cd _site
+          printf '# ISO 42001 tasks\n\nPublished automatically from a private repo. Do not edit here.\n' > README.md
+          git init -q -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Update tasks page"
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/site_key -o IdentitiesOnly=yes" git push -f "git@github.com:${SITE_REPO}.git" main

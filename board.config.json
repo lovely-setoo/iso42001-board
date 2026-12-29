@@ -1,0 +1,33 @@
+{
+  "siteTitle": "ISO 42001 tasks",
+  "siteSubtitle": "Setoo's progress towards ISO/IEC 42001 certification.",
+  "manager": "Lovely",
+  "kickoff": "2026-12-29",
+  "target": {
+    "label": "Stage 1 audit",
+    "date": "2027-02-01",
+    "when": "week of 1 Feb"
+  },
+  "timezone": "Asia/Kolkata",
+  "timezoneLabel": "IST",
+  "documents": {
+    "folder": "",
+    "AIMS-01": { "name": "Scope", "url": "" },
+    "AIMS-02": { "name": "AI policy", "url": "" },
+    "AIMS-03": { "name": "Roles", "url": "" },
+    "AIMS-04": { "name": "Risk procedure", "url": "" },
+    "AIMS-05": { "name": "Impact procedure", "url": "" },
+    "AIMS-06": { "name": "AI goals (objectives)", "url": "" },
+    "AIMS-07": { "name": "Statement of Applicability", "url": "" },
+    "AIMS-08": { "name": "AI system list", "url": "" },
+    "AIMS-09": { "name": "Risk list", "url": "" },
+    "AIMS-10": { "name": "Impact assessments", "url": "" },
+    "AIMS-11": { "name": "AI life cycle", "url": "" },
+    "AIMS-12": { "name": "Data for AI", "url": "" },
+    "AIMS-13": { "name": "Suppliers", "url": "" },
+    "AIMS-14": { "name": "Responsible use", "url": "" },
+    "AIMS-15": { "name": "Communication and incidents", "url": "" },
+    "AIMS-16": { "name": "Skills and training", "url": "" },
+    "AIMS-17": { "name": "Audit and review", "url": "" }
+  }
+}
