@@ -139,7 +139,7 @@ function docChip(ref) {
     const d = docConfig[id];
     if (d) {
       label = `${id} ${d.name}`;
-      url = safeUrl(d.url);
+      url = safeUrl(d.url) || safeUrl(docConfig.folder); // no file link yet: open the folder
     }
   }
   return url

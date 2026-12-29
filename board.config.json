@@ -11,7 +11,7 @@
   "timezone": "Asia/Kolkata",
   "timezoneLabel": "IST",
   "documents": {
-    "folder": "",
+    "folder": "https://setoosolutions.sharepoint.com/:f:/s/ISO27001-ISO27001/cgq7Gp_AZH9sQrUGcT0GqO1rEgUDBWtYJAiIVwTgWtDUi7tW7A",
     "AIMS-01": { "name": "Scope", "url": "" },
     "AIMS-02": { "name": "AI policy", "url": "" },
     "AIMS-03": { "name": "Roles", "url": "" },
